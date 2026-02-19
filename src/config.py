@@ -153,7 +153,15 @@ def parse_cli_arguments(argv: Union[list[str], None] = None) -> dict:
         help="Jalankan dalam mode interaktif (prompt untuk input)",
     )
 
-    args = parser.parse_args(argv if argv is not None else sys.argv[1:])
+    # Tangkap SystemExit dari argparse (misal: tipe argument salah, choices tidak valid)
+    # dan konversi ke ConfigError agar error handling di atas konsisten.
+    try:
+        args = parser.parse_args(argv if argv is not None else sys.argv[1:])
+    except SystemExit as exc:
+        # argparse sudah print pesan error ke stderr; kita raise ConfigError
+        raise ConfigError(
+            f"Argument CLI tidak valid (lihat pesan di atas untuk detail)"
+        ) from exc
 
     return {
         "files": args.files if args.files else None,
@@ -185,9 +193,10 @@ def load_env_variables() -> dict:
     if raw_max_size is not None:
         try:
             env_config["max_size"] = _parse_positive_int(raw_max_size)
-        except argparse.ArgumentTypeError:
-            # Abaikan nilai ENV yang tidak valid (akan dicatat di validate_config)
-            pass
+        except argparse.ArgumentTypeError as exc:
+            raise ConfigError(
+                f"Nilai MAX_FILE_SIZE di environment tidak valid: {raw_max_size!r} — {exc}"
+            ) from exc
 
     # Baca LOG_LEVEL
     raw_log_level = os.getenv("LOG_LEVEL")
