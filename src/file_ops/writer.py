@@ -81,10 +81,13 @@ def write_file_atomic(filepath: Union[str, Path], content: str) -> None:
 
     tmp_path = None
     try:
-        # Buat temporary file di direktori yang sama agar os.replace() atomic
+        # Buat temporary file di direktori yang sama agar os.replace() atomic.
+        # Gunakan newline='\n' agar ukuran file konsisten dengan kalkulasi UTF-8
+        # in-memory (mencegah konversi CRLF otomatis di Windows).
         with tempfile.NamedTemporaryFile(
             mode="w",
             encoding="utf-8",
+            newline="\n",
             dir=parent_dir,
             delete=False,
             suffix=".tmp",
@@ -126,7 +129,8 @@ def _write_direct(filepath: Path, content: str) -> None:
     """
     try:
         filepath.parent.mkdir(parents=True, exist_ok=True)
-        with open(filepath, "w", encoding="utf-8") as f:
+        # newline='\n' agar konsisten dengan kalkulasi UTF-8 in-memory
+        with open(filepath, "w", encoding="utf-8", newline="\n") as f:
             f.write(content)
     except PermissionError as exc:
         raise FileOperationError(
