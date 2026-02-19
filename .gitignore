@@ -1,0 +1,86 @@
+# ─── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+
+# ─── Distribution / packaging ─────────────────────────────────────────────────
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+MANIFEST
+
+# ─── Virtual environments ─────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+.env.local
+
+# ─── Environment variables ────────────────────────────────────────────────────
+# .env.example tetap di-track; .env (aktual) diabaikan
+.env
+
+# ─── Testing & coverage ───────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.tox/
+.nox/
+nosetests.xml
+test-results/
+
+# File .txt sementara hasil test (pola umum nama file pecahan)
+tests/test_files/
+tests/tmp/
+**/test_output/
+# Part files yang mungkin terbuat saat manual testing
+* - part *.txt
+
+# ─── Temporary files ──────────────────────────────────────────────────────────
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ─── IDE & editor ─────────────────────────────────────────────────────────────
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# ─── OS ───────────────────────────────────────────────────────────────────────
+# Windows
+desktop.ini
+ehthumbs.db
+
+# macOS
+.AppleDouble
+.LSOverride
+
+# Linux
+.fuse_hidden*
+.Trash-*
+
+# ─── Logs ─────────────────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ─── Type checking ────────────────────────────────────────────────────────────
+.mypy_cache/
+.pytype/
+.pyre/
+
+# ─── Jupyter (jika dipakai untuk eksplorasi) ──────────────────────────────────
+.ipynb_checkpoints/
